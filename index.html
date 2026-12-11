@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Café Vui Vẻ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+
+<section id="setup">
+ <div class="setup">
+  <div class="brand">
+   <div class="sign wood"><span class="cup">☕</span><span class="logo">Café Vui Vẻ</span></div>
+   <ol class="how">
+    <li><span>Trả lời đúng để nhập hàng, phục vụ khách thật nhanh. Quán nào có doanh thu cao nhất sẽ thắng.</span></li>
+    <li><span><b>Nhập hàng:</b> Đáp đúng câu hỏi để nhận thêm hàng hóa.</span></li>
+    <li><span><b>Phục vụ:</b> Bấm vào khách. Khách nhận các món hàng để đơn thu tiền.</span></li>
+    <li><span><b>Đầu tư:</b> Vào cửa hàng để mở món mới, tăng giá bán, nâng cấp quán.</span></li>
+    <li><span><b>Chiêu:</b> Dùng một lần để tăng tốc quán mình hoặc làm khó quán đối thủ.</span></li>
+   </ol>
+  </div>
+  <div class="form">
+   <div><label class="lab" for="inName">🍃 Tên quán</label><input id="inName" maxlength="20" autocomplete="off"></div>
+   <div class="grp"><span class="lab">🎮 Cách chơi</span><div class="chips" data-k="play"><button data-v="solo">Một mình</button><button data-v="room">Nhiều người (mã phòng)</button></div></div>
+   <div id="roomBox" hidden>
+    <div id="roomIdle"><div class="row"><button class="rb" id="btnMk">🏠 Tạo phòng mới</button><div class="row" style="gap:6px"><input id="inCode" maxlength="5" placeholder="MÃ PHÒNG" autocomplete="off"><button class="rb" id="btnJoin">Vào</button></div></div></div>
+    <div id="roomIn" hidden><div class="rcode">Mã phòng: <b id="rCode"></b><button class="rb" id="btnCopy" style="min-height:34px">Sao chép</button></div><ul id="rList"></ul><div class="note" id="rNote"></div><button class="rb" id="btnLeave">Rời phòng</button></div>
+    <div class="note err" id="rErr" hidden></div>
+   </div>
+   <div class="grp"><span class="lab">☕ Bộ câu hỏi</span><div class="chips" data-k="src"><button data-v="sample">Kiến thức chung</button><button data-v="math">Toán nhẩm</button><button data-v="tin">Tin học tiểu học</button><button data-v="custom">Tự soạn</button></div></div>
+   <div id="customBox"><label class="lab" for="inCustom">⭐ Mỗi dòng một câu: Câu hỏi | Đáp án đúng | Sai 1 | Sai 2 | Sai 3</label><textarea id="inCustom" spellcheck="false"></textarea><div class="note" id="customNote"></div></div>
+   <div class="row">
+    <div class="grp"><span class="lab">Kết thúc khi</span><div class="chips" data-k="mode"><button data-v="time">Hết giờ</button><button data-v="goal">Đạt doanh thu</button></div></div>
+    <div class="grp" id="timeGrp"><span class="lab">Thời gian</span><div class="chips" data-k="time"><button data-v="180">3 phút</button><button data-v="300">5 phút</button><button data-v="480">8 phút</button><button data-v="c">Tự chọn</button></div><div id="tcBox" hidden><input id="inTime" type="number" min="1" max="60" step="1" inputmode="numeric" aria-label="Số phút"><span>phút (1–60)</span></div></div>
+    <div class="grp" id="goalGrp"><span class="lab">Mục tiêu</span><div class="chips" data-k="goal"><button data-v="5000">$5.000</button><button data-v="15000">$15.000</button><button data-v="40000">$40.000</button></div></div>
+   </div>
+   <div class="row" id="botRow">
+    <div class="grp"><span class="lab">Quán đối thủ (máy)</span><div class="chips" data-k="bots"><button data-v="1">1 quán</button><button data-v="2">2 quán</button><button data-v="3">3 quán</button></div></div>
+    <div class="grp"><span class="lab">Độ khó đối thủ</span><div class="chips" data-k="dif"><button data-v="0">Dễ</button><button data-v="1">Vừa</button><button data-v="2">Khó</button></div></div>
+   </div>
+   <button id="btnStart" class="big"><span>▶</span> Mở quán</button>
+  </div>
+ </div>
+</section>
+
+<section id="game" hidden>
+ <header class="hud">
+  <div class="hl"><div class="cupb">☕</div><div class="plaque wood"><div class="t">Café Vui Vẻ</div><div class="qname" id="hName"></div></div></div>
+  <div class="pill wood"><span class="ic">⭐</span><div><div class="lvl" id="hLv"></div><div class="lvbar"><i id="hLvBar"></i><span id="hLvTxt"></span></div></div></div>
+  <div class="chalk">Good Coffee ♡</div>
+  <div class="pill stat wood"><span class="ic">💵</span><div><span class="k">Tiền mặt</span><b id="hCash">$0</b></div></div>
+  <div class="pill stat wood"><span class="ic">⭐</span><div><span class="k">Doanh thu</span><b id="hEarn">$0</b></div></div>
+  <div class="pill stat wood"><span class="ic">⏱</span><div><span class="k" id="hClockK">Còn lại</span><b id="hClock">0:00</b></div></div>
+  <div class="hb"><button id="btnShop"><span>🏪</span>Cửa hàng</button><button id="btnMute" aria-label="Bật/tắt âm thanh">🔊</button><button id="btnPause" aria-label="Tạm dừng">⏸</button></div>
+ </header>
+ <div class="fxrow" id="fx"></div>
+ <main class="play">
+  <section class="floor">
+   <div><h2 class="sec">☕ Khách đang chờ phục vụ!<small>bấm vào khách để phục vụ</small></h2><div id="seats" class="seats"></div></div>
+   <div class="counter"><h2 class="sec">🧺 Quầy hàng</h2><div id="plates" class="plates"></div></div>
+   <div class="actbar"><button id="btnRestock" class="restock"><span>🛒</span>Trả lời để nhập hàng<kbd>Space</kbd></button></div>
+  </section>
+  <aside class="board"><h2 class="sec"><span>🏆</span>Bảng doanh thu</h2><ol id="lb"></ol><div class="goalline" id="goalLine"></div></aside>
+ </main>
+</section>
+
+<div class="ov" id="qm" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="qText">
+ <div class="lab" id="qLab">Câu hỏi nhập hàng</div><div class="qtext" id="qText"></div><div class="opts" id="qOpts"></div><div class="fb" id="qFb"></div>
+</div></div>
+
+<div class="ov" id="shop" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Cửa hàng">
+ <div class="shopHead"><h2>🏪 Cửa hàng</h2><span class="cash" id="sCash"></span><button class="x" id="btnShopX">Đóng</button></div>
+ <div class="tabs" id="sTabs"><button data-t="menu" class="on">Thực đơn</button><button data-t="cafe">Quán</button><button data-t="abil">Chiêu</button></div>
+ <div class="list" id="sList"></div>
+</div></div>
+
+<div class="ov" id="pz" hidden><div class="card">
+ <h2>⏸ Tạm dừng</h2><p id="pzMsg">Khách và đối thủ đang đứng yên chờ bạn.</p>
+ <div class="btns"><button class="big" id="btnResume">Tiếp tục</button><button class="ghost" id="btnFinish">Đóng cửa sớm</button><button class="ghost" id="btnHome">Về màn hình đầu</button></div>
+</div></div>
+
+<div class="ov end" id="end" hidden>
+ <div class="logo">Café<br>Vui Vẻ</div>
+ <div class="card">
+  <div class="endHead"><span>🏆</span><h2 id="endTitle"></h2></div>
+  <ol class="podium" id="endList"></ol>
+  <div class="stats" id="endStats"></div>
+  <div class="btns"><button class="big" id="btnAgain">Chơi lại</button><button class="ghost" id="btnEndHome">Đổi cài đặt</button></div>
+ </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+
+</body></html>
