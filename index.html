@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Café Vui Vẻ</title>
+<title>Café Vui Vẻ v1.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1.0&r=2">
 </head><body>
 
+<!-- Café Vui Vẻ v1.0 -->
 <section id="setup">
+ <div class="ver" id="ver"></div>
  <div class="setup">
   <div class="brand">
-   <div class="sign wood" id="sign"><span class="cup">☕</span><span class="logo">Café Vui Vẻ</span></div>
+   <div class="sign wood" id="sign"><span class="cup">☕</span><span class="logo">Café Vui Vẻ</span><span class="vtag" id="signVer"></span></div>
    <ol class="how">
     <li><span>Trả lời đúng để nhập hàng, phục vụ khách thật nhanh. Quán nào có doanh thu cao nhất sẽ thắng.</span></li>
     <li><span><b>Nhập hàng:</b> Đáp đúng câu hỏi để nhận thêm hàng hóa.</span></li>
@@ -45,7 +47,7 @@
 
 <section id="game" hidden>
  <header class="hud">
-  <div class="hl"><div class="cupb">☕</div><div class="plaque wood"><div class="t">Café Vui Vẻ</div><div class="qname" id="hName"></div></div></div>
+  <div class="hl"><div class="cupb">☕</div><div class="plaque wood"><div class="t">Café Vui Vẻ <span class="vtag sm" id="hVer"></span></div><div class="qname" id="hName"></div></div></div>
   <div class="pill wood"><span class="ic">⭐</span><div><div class="lvl" id="hLv"></div><div class="lvbar"><i id="hLvBar"></i><span id="hLvTxt"></span></div></div></div>
   <div class="chalk">Good Coffee ♡</div>
   <div class="pill stat wood"><span class="ic">💵</span><div><span class="k">Tiền mặt</span><b id="hCash">$0</b></div></div>
@@ -80,7 +82,7 @@
 </div></div>
 
 <div class="ov end" id="end" hidden>
- <div class="logo">Café<br>Vui Vẻ</div>
+ <div class="logo">Café<br>Vui Vẻ<span class="vtag" id="endVer"></span></div>
  <div class="card">
   <div class="endHead"><span>🏆</span><h2 id="endTitle"></h2></div>
   <ol class="podium" id="endList"></ol>
@@ -93,7 +95,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="js/data.js"></script>
-<script src="js/game.js"></script>
+<script src="js/data.js?v=1.0&r=2"></script>
+<script src="js/game.js?v=1.0&r=2"></script>
 
 </body></html>
