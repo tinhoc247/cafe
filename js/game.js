@@ -1,5 +1,7 @@
+/* Café Vui Vẻ v1.0 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
+$('ver').textContent='v'+VERSION;
 const store={get(k,d){try{const v=localStorage.getItem('cdv_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cdv_'+k,JSON.stringify(v))}catch(e){}}};
 const money=n=>'$'+Math.floor(n).toLocaleString('vi-VN');
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=n=>Math.floor(Math.random()*n);
