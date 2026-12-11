@@ -1,5 +1,11 @@
 # Café Vui Vẻ — Lịch sử phiên bản
 
+## v1.1
+- Khách đến nhanh hơn: vị khách đầu tiên xuất hiện sau chưa đến 1 giây, thời gian giữa các khách giảm còn 3,2 → 2,8 → 2,4 → 2 → 1,7 giây (cấp 1 → 5).
+- Chế độ nhiều người: chủ phòng kết thúc ván (đóng cửa sớm, về màn hình đầu, đạt giờ hoặc mục tiêu) thì ván của cả phòng kết thúc ngay và hiện bảng tổng kết.
+- Chủ phòng thoát hẳn (đóng trang, mất mạng) giữa ván thì người chơi còn lại cũng kết thúc ván.
+- Chủ phòng có nút "Kết thúc ván cho cả phòng" trong bảng tạm dừng.
+
 ## v1.0
 - Chế độ nhiều người qua mã phòng (Firebase Realtime Database, tối đa 6 người/phòng); chủ phòng đặt luật, cả phòng đếm ngược rồi chơi cùng lúc.
 - Chiêu "Cúp điện" và "Học lỏm công thức" tác động thật lên người chơi dẫn đầu trong phòng.

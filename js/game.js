@@ -1,4 +1,4 @@
-/* Café Vui Vẻ v1.0 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
+/* Café Vui Vẻ v1.1 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 ['signVer','endVer'].forEach(i=>{$(i).textContent='Phiên bản '+VERSION});$('hVer').textContent='v'+VERSION;
@@ -65,16 +65,16 @@ const unl=()=>G.items.map((s,i)=>s.unlocked?i:-1).filter(i=>i>=0);
 function newGame(){deck=[];
  G={hold:0,t:0,cash:0,earned:0,lv:0,cid:0,over:false,paused:false,
   items:ITEMS.map((it,i)=>({unlocked:it.cost===0,stock:it.cost===0?3:0,lvl:1})),
-  cust:[],spawnT:1.2,fx:{vip:0,rush:0,frozen:0,cut:0},stats:{right:0,wrong:0,served:0,lost:0},
+  cust:[],spawnT:.4,fx:{vip:0,rush:0,frozen:0,cut:0},stats:{right:0,wrong:0,served:0,lost:0},
   bots:shuffle(BOTN.slice()).slice(0,ROOM?0:cfg.bots).map(n=>({n,earned:0,off:0,skill:[.55,.85,1.15][cfg.dif]*rnd(.85,1.15)})),
   sabT:rnd(45,70),abilP:ABIL.map(a=>a.p)};
- $('btnFinish').hidden=!!ROOM;$('pzMsg').textContent=ROOM?'Trận đấu vẫn tiếp tục trong lúc bạn xem menu.':'Khách và đối thủ đang đứng yên chờ bạn.';dirtyC=dirtyP=true;lbT=0;closeQ();$('shop').hidden=true;$('end').hidden=true;$('pz').hidden=true;
+ $('btnFinish').hidden=!!ROOM&&!ROOM.host;$('btnFinish').textContent=ROOM?'Kết thúc ván cho cả phòng':'Đóng cửa sớm';$('pzMsg').textContent=ROOM?'Trận đấu vẫn tiếp tục trong lúc bạn xem menu.':'Khách và đối thủ đang đứng yên chờ bạn.';dirtyC=dirtyP=true;lbT=0;closeQ();$('shop').hidden=true;$('end').hidden=true;$('pz').hidden=true;
  $('hName').textContent=cfg.name.trim()||'Quán của tôi';$('hClockK').textContent=cfg.mode==='time'?'Còn lại':'Thời gian';
  $('goalLine').textContent=cfg.mode==='goal'?'Quán đầu tiên đạt '+money(cfg.goal)+' sẽ thắng.':'Hết '+cfg.time/60+' phút, quán có doanh thu cao nhất sẽ thắng.'}
 
 function start(){if(cfg.src==='custom'&&!checkCustom()){$('inCustom').focus();return}
  cfg.name=$('inName').value;saveCfg();newGame();$('setup').hidden=true;$('game').hidden=false;document.body.classList.add('playing');window.scrollTo(0,0)}
-function home(){if(ROOM&&G&&!G.over)roomPush({gi:null,e:null});G=null;closeQ();['shop','pz','end'].forEach(i=>$(i).hidden=true);$('game').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');syncSetup()}
+function home(){if(ROOM&&G&&!G.over){if(ROOM.host)roomPush({e:Math.floor(G.earned),fin:ROOM.go});else roomPush({gi:null,e:null})}G=null;closeQ();['shop','pz','end'].forEach(i=>$(i).hidden=true);$('game').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');if(ROOM&&!ROOM.host&&!Object.keys(ROOM.peers).some(k=>ROOM.peers[k].host))roomLeave();syncSetup()}
 $('btnStart').onclick=()=>cfg.play==='room'?startHost():start();
 
 /* ---------- khách ---------- */
@@ -98,7 +98,7 @@ function update(dt){if(G.hold>0){G.hold-=dt;if(G.hold<=0)toast('☕ Mở quán!'
  for(const b of G.bots){if(b.off>0){b.off-=dt;continue}b.earned+=b.skill*(3+.06*G.t+.0009*G.t*G.t)*rnd(.6,1.4)*dt}
  if(G.bots.length&&cfg.dif>0&&(G.sabT-=dt)<=0){G.sabT=cfg.dif===2?rnd(35,55):rnd(55,85);sabotage()}
  const L=LV[G.lv];
- if(G.fx.frozen<=0){G.spawnT-=dt*(G.fx.rush>0?2:1);if(G.spawnT<=0){if(G.cust.length<L.seats){spawn();G.spawnT=L.spawn*rnd(.7,1.3)}else G.spawnT=.6}}
+ if(G.fx.frozen<=0){G.spawnT-=dt*(G.fx.rush>0?2:1);if(G.spawnT<=0){if(G.cust.length<L.seats){spawn();G.spawnT=L.spawn*rnd(.7,1.3)}else G.spawnT=.4}}
  for(const c of G.cust.slice()){c.p-=dt;if(c.p<=0){floatAt(custEl(c.id),'😤',true);G.cust=G.cust.filter(x=>x!==c);G.stats.lost++;dirtyC=true}}
  if(cfg.mode==='time'&&G.t>=cfg.time)finish();
  else if(cfg.mode==='goal'&&(G.earned>=cfg.goal||opp().some(o=>o.e>=cfg.goal)))finish()}
@@ -189,7 +189,7 @@ $('btnPause').onclick=()=>{if(!G||G.over)return;if(!ROOM)G.paused=true;$('pz').h
 $('btnResume').onclick=()=>{if(G){G.paused=false}$('pz').hidden=true};
 $('btnFinish').onclick=()=>{$('pz').hidden=true;if(G){G.paused=false;finish()}};
 $('btnHome').onclick=home;$('btnEndHome').onclick=home;$('btnAgain').onclick=()=>{ROOM?startHost():newGame()};
-function finish(){if(!G||G.over)return;G.over=true;closeQ();$('shop').hidden=true;if(ROOM)roomPush({e:Math.floor(G.earned)});renderEnd();sfx('end')}
+function finish(){if(!G||G.over)return;G.over=true;closeQ();$('shop').hidden=true;if(ROOM)roomPush(ROOM.host?{e:Math.floor(G.earned),fin:ROOM.go}:{e:Math.floor(G.earned)});renderEnd();sfx('end')}
 function renderEnd(){if(!G)return;renderLB();
  const rows=[{n:$('hName').textContent,e:G.earned,me:1}].concat(opp()).sort((a,b)=>b.e-a.e),rank=rows.findIndex(r=>r.me)+1;
  $('endTitle').textContent=!opp().length?'Đóng cửa! Doanh thu '+money(G.earned):rank===1?'Quán bạn đứng đầu phố!':'Quán bạn xếp hạng '+rank+'/'+rows.length;
@@ -247,10 +247,11 @@ function opp(){
  if(ROOM){const P=ROOM.peers;return Object.keys(P).filter(u=>u!==FB.uid&&P[u].gi&&P[u].gi===ROOM.go).map(u=>({uid:u,n:P[u].nm||'Quán bạn',e:P[u].e||0}))}
  return G?G.bots.map(b=>({n:b.n,e:b.earned,off:b.off>0,bot:b})):[]}
 function roomPeers(){const R=ROOM;if(!R)return;const P=R.peers,h=Object.keys(P).find(k=>P[k].host),H=h&&P[h];
- if(!H&&!R.host){if(!G||G.over){toast('Chủ phòng đã rời phòng.','bad');roomLeave();roomUI()}return}
+ if(!H&&!R.host){if(G&&!G.over){toast('Chủ phòng đã rời phòng, ván kết thúc.','bad');finish()}else if(!G){toast('Chủ phòng đã rời phòng.','bad');roomLeave();roomUI()}return}
  if(!R.host&&H){
   if((!G||G.over)&&H.cfg){const c=Object.assign({},H.cfg);if(!c.custom)delete c.custom;Object.assign(cfg,c);if(c.custom&&$('inCustom').value!==c.custom)$('inCustom').value=c.custom;syncSetup()}
-  if(H.go&&H.go!==R.go&&(!G||G.over)){startRoomGame(H.go);return}}
+  if(H.go&&H.go!==R.go&&(!G||G.over)){startRoomGame(H.go);return}
+  if(H.fin&&H.fin===R.go&&G&&!G.over){toast('Chủ phòng đã kết thúc ván.','bad');finish()}}
  roomUI();
  if(G&&R.go){
   if(!G.over)for(const u in P){if(u===FB.uid||!P[u].xe)continue;for(const k in P[u].xe){const e=P[u].xe[k],id=u+k+e.ts;if(R.seen[id])continue;R.seen[id]=1;if(e.to===FB.uid&&e.g===R.go)roomApply(e)}}
@@ -265,7 +266,7 @@ function startRoomGame(go){const R=ROOM;R.go=go;R.pt=0;cfg.name=$('inName').valu
 function startHost(){const R=ROOM;if(!R||!R.host)return;
  if(Object.keys(R.peers).length<2){toast('Cần ít nhất 2 người trong phòng để bắt đầu.');return}
  if(cfg.src==='custom'&&!checkCustom()){$('inCustom').focus();return}
- const go=Math.round(nowS()+3500);roomPush({cfg:roomCfg(),go});startRoomGame(go)}
+ const go=Math.round(nowS()+3500);roomPush({cfg:roomCfg(),go,fin:null});startRoomGame(go)}
 function roomUI(){const R=ROOM,rm=cfg.play==='room';
  $('roomIdle').classList.toggle('dim',!!R);['btnMk','btnJoin','inCode'].forEach(i=>$(i).disabled=!!R);
  const ic=$('inCode');if(R){ic.value=R.code;ic.dataset.auto='1'}else if(ic.dataset.auto){ic.value='';delete ic.dataset.auto}

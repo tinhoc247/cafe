@@ -1,8 +1,8 @@
-/* Café Vui Vẻ v1.0 — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
+/* Café Vui Vẻ v1.1 — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
    Nạp trước game.js. Muốn thêm câu hỏi: sửa SAMPLE / TIN (mỗi dòng: Câu hỏi | Đúng | Sai 1 | Sai 2 | Sai 3). */
 'use strict';
 
-const VERSION='1.0';
+const VERSION='1.1';
 
 /* ---------- thực đơn & ảnh món ---------- */
 const ITEMS=[
@@ -15,9 +15,9 @@ const MULT=[1,1.6,2.4,3.5,5],MAXL=5;
 
 /* ---------- cấp quán, chiêu, khách ---------- */
 const LV=[
- {seats:3,spawn:5,stock:2,tip:0,cost:0},{seats:4,spawn:4.3,stock:3,tip:.05,cost:250},
- {seats:4,spawn:3.7,stock:4,tip:.1,cost:900},{seats:5,spawn:3.1,stock:5,tip:.15,cost:2600},
- {seats:6,spawn:2.6,stock:6,tip:.2,cost:6500}];
+ {seats:3,spawn:3.2,stock:2,tip:0,cost:0},{seats:4,spawn:2.8,stock:3,tip:.05,cost:250},
+ {seats:4,spawn:2.4,stock:4,tip:.1,cost:900},{seats:5,spawn:2,stock:5,tip:.15,cost:2600},
+ {seats:6,spawn:1.7,stock:6,tip:.2,cost:6500}];
 const ABIL=[
  {id:'stock',e:'📦',n:'Kho đầy ắp',d:'Thêm 5 phần cho mọi món đang bán.',p:150},
  {id:'rush',e:'🔔',n:'Giờ cao điểm',d:'25 giây: khách đến nhanh gấp đôi.',p:200},
