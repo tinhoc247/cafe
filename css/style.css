@@ -1,3 +1,4 @@
+/* Café Vui Vẻ v1.0 — giao diện */
 :root{--artA:url(../assets/artA.webp);--artB:url(../assets/artB.webp)}
 :root{--ink:#4a2c17;--dim:#7a5a3c;--cream:#fff6e0;--par:#f8e7bd;--gold:#ffd252;--mint:#58b77d;--yellow:#f6c445;--bad:#e8695a;
 --fd:'Baloo 2','Nunito',system-ui,sans-serif;--fb:'Nunito','Be Vietnam Pro',system-ui,sans-serif}
@@ -17,8 +18,11 @@ kbd{font:800 15px var(--fb);padding:2px 12px;border-radius:8px;background:#fff6e
 .setup{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,520px);gap:2vw;padding:clamp(10px,2.4vh,26px) clamp(10px,2.4vw,34px)}
 .brand{position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
 .sign{position:absolute;right:-150px;top:5vh;padding:8px 22px 12px;border-radius:18px;text-align:center}
-.sign.win{position:fixed;right:auto;transform:translate(-50%,-50%);white-space:nowrap;z-index:1}
+.sign.win{position:fixed;right:auto;transform:translateX(-50%);white-space:nowrap;z-index:1}
 .sign .cup{display:block;font-size:clamp(26px,4vh,40px);line-height:1}
+.vtag{display:inline-block;margin-top:.25em;padding:.1em .8em;border-radius:999px;background:linear-gradient(#ffe27a,#f5b82e);color:#4a2c17;border:2px solid #fff0b3;font:800 13px/1.35 var(--fb);letter-spacing:.04em;text-shadow:none;white-space:nowrap}
+.vtag.sm{margin:0 0 0 6px;font-size:11px;vertical-align:middle}
+#end .vtag{display:block;width:max-content;margin-top:10px;font-size:15px;-webkit-text-stroke:0;text-shadow:none}
 .sign .logo{display:block;font-size:clamp(34px,5.6vh,64px);text-shadow:0 3px 0 #3a1f0d}
 .how{position:relative;margin:0;padding:clamp(10px,1.8vh,18px) 18px;list-style:none;width:max-content;max-width:100%;display:flex;flex-direction:column;gap:clamp(6px,1.3vh,13px);border-radius:22px;background:rgba(122,70,32,.9);border:2px solid rgba(255,225,170,.7);backdrop-filter:blur(4px);color:#fff6e3;font-size:clamp(12px,1.12vw,17px);line-height:1.35;white-space:nowrap}
 .how li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center}
@@ -181,3 +185,4 @@ kbd{font:800 15px var(--fb);padding:2px 12px;border-radius:8px;background:#fff6e
 #tcBox{display:flex;align-items:center;gap:8px;color:#ffe3a0;font-weight:800}#tcBox input{width:96px;text-align:center}
 #roomIdle{transition:opacity .2s}#roomIdle.dim{opacity:.45}#roomIdle.dim .rb:disabled,#roomIdle.dim input:disabled{cursor:not-allowed}
 .lockcfg{opacity:.55;pointer-events:none}
+.ver{position:fixed;right:14px;bottom:10px;z-index:2;padding:4px 14px;border-radius:999px;background:rgba(30,18,8,.78);border:2px solid #ffd252;color:#ffe9a8;font:800 14px var(--fb);letter-spacing:.04em;pointer-events:none}

@@ -1,6 +1,8 @@
-/* Café Vui Vẻ — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
+/* Café Vui Vẻ v1.0 — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
    Nạp trước game.js. Muốn thêm câu hỏi: sửa SAMPLE / TIN (mỗi dòng: Câu hỏi | Đúng | Sai 1 | Sai 2 | Sai 3). */
 'use strict';
+
+const VERSION='1.0';
 
 /* ---------- thực đơn & ảnh món ---------- */
 const ITEMS=[
@@ -103,4 +105,4 @@ Máy tính xách tay còn được gọi là gì? | Laptop | Máy in | Màn hìn
 const FBC={apiKey:'AIzaSyD3hT273CawvQGlKMSHNbvhKzlqh9V_F2k',authDomain:'minigame-70bef.firebaseapp.com',databaseURL:'https://minigame-70bef-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'minigame-70bef',storageBucket:'minigame-70bef.firebasestorage.app',messagingSenderId:'854059498552',appId:'1:854059498552:web:84a9acbaec675f80b2bacd'};
 
 /* ---------- ảnh nền màn hình đầu: kích thước và vị trí ô cửa sổ (tỉ lệ) để đặt bảng hiệu ---------- */
-const BG={w:1672,h:941,fx:.25,fy:.5,L:.46,R:.74,T:.09,B:.58};   /* vị trí ô cửa sổ trái trong ảnh (tỉ lệ) */
+const BG={w:1672,h:941,fx:.25,fy:.5,L:.51,R:.88,T:.04,B:.25};   /* ô cửa sổ lớn phía trên trong ảnh (tỉ lệ): bảng hiệu đặt sát cạnh trên */

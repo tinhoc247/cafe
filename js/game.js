@@ -1,5 +1,7 @@
+/* Café Vui Vẻ v1.0 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
+$('ver').textContent='Café Vui Vẻ · Phiên bản '+VERSION;['signVer','endVer'].forEach(i=>{$(i).textContent='Phiên bản '+VERSION});$('hVer').textContent='v'+VERSION;
 const store={get(k,d){try{const v=localStorage.getItem('cdv_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cdv_'+k,JSON.stringify(v))}catch(e){}}};
 const money=n=>'$'+Math.floor(n).toLocaleString('vi-VN');
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=n=>Math.floor(Math.random()*n);
@@ -29,13 +31,14 @@ $('inTime').addEventListener('change',()=>{const m=Math.max(1,Math.min(60,Math.r
 /* ---------- bảng hiệu nằm trong ô cửa sổ của ảnh nền ---------- */
 function placeSign(){const el=$('sign');if(!el||$('setup').hidden)return;
  const vw=innerWidth,vh=innerHeight,s=Math.max(vw/BG.w,vh/BG.h),iw=BG.w*s,ih=BG.h*s,ox=(vw-iw)*BG.fx,oy=(vh-ih)*BG.fy;
- const left=Math.max(ox+iw*BG.L,10),formL=vw>900?vw-Math.min(520,vw*.5)-40:vw,right=Math.min(ox+iw*BG.R,formL-10),
-  top=Math.max(oy+ih*BG.T,70),bot=oy+ih*BG.B,w=right-left,logo=el.querySelector('.logo'),cup=el.querySelector('.cup');
- if(vw<=900||w<150||bot-top<110){el.classList.remove('win');el.style.left=el.style.top='';logo.style.fontSize=cup.style.fontSize='';return}
- const fs=Math.max(20,Math.min(w/7.2,iw*.045,(bot-top)/3));
- logo.style.fontSize=fs+'px';cup.style.fontSize=fs*.6+'px';
- el.classList.add('win');el.style.left=(left+right)/2+'px';el.style.top=(top+bot)/2+'px'}
-addEventListener('resize',placeSign);
+ const fm=document.querySelector('#setup .form'),ft=fm&&vw>900?fm.getBoundingClientRect().top:vh;
+ const left=Math.max(ox+iw*BG.L,10),right=Math.min(ox+iw*BG.R,vw-10),top=Math.max(oy+ih*BG.T,10),bot=Math.min(oy+ih*BG.B,ft-10),w=right-left,
+  logo=el.querySelector('.logo'),cup=el.querySelector('.cup'),vt=$('signVer');
+ if(vw<=900||w<200||bot-top<68){el.classList.remove('win');el.style.left=el.style.top='';logo.style.fontSize=cup.style.fontSize=vt.style.fontSize='';return}
+ const fs=Math.max(16,Math.min(w/7.2,iw*.045,(bot-top)/2.6));
+ logo.style.fontSize=fs+'px';cup.style.fontSize=fs*.55+'px';vt.style.fontSize=Math.max(11,fs*.27)+'px';
+ el.classList.add('win');el.style.left=(left+right)/2+'px';el.style.top=top+'px'}
+addEventListener('resize',placeSign);{const f=document.querySelector('#setup .form');if(f&&window.ResizeObserver)new ResizeObserver(placeSign).observe(f)}
 /* ---------- âm thanh ---------- */
 let ac=null,muted=!!store.get('mute',false);
 const SFX={ok:[[660,.08],[880,.14]],no:[[200,.22]],serve:[[520,.05]],cash:[[784,.06],[1046,.12]],buy:[[440,.06],[660,.1]],warn:[[170,.25]],end:[[523,.12],[659,.12],[784,.12],[1046,.3]]};
