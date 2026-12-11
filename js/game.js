@@ -1,7 +1,7 @@
 /* Café Vui Vẻ v1.0 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-$('ver').textContent='Café Vui Vẻ · Phiên bản '+VERSION;['signVer','endVer'].forEach(i=>{$(i).textContent='Phiên bản '+VERSION});$('hVer').textContent='v'+VERSION;
+['signVer','endVer'].forEach(i=>{$(i).textContent='Phiên bản '+VERSION});$('hVer').textContent='v'+VERSION;
 const store={get(k,d){try{const v=localStorage.getItem('cdv_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cdv_'+k,JSON.stringify(v))}catch(e){}}};
 const money=n=>'$'+Math.floor(n).toLocaleString('vi-VN');
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=n=>Math.floor(Math.random()*n);
@@ -80,7 +80,7 @@ $('btnStart').onclick=()=>cfg.play==='room'?startHost():start();
 /* ---------- khách ---------- */
 function spawn(){const u=unl(),maxN=Math.min(4,1+Math.floor((G.lv+u.length)/3)),n=1+ri(maxN);
  const o=Array.from({length:n},()=>({i:u[ri(u.length)],d:false})).sort((a,b)=>a.i-b.i);
- G.cust.push({id:++G.cid,face:FACES[ri(FACES.length)],o,p:PAT});dirtyC=true}
+ G.cust.push({id:++G.cid,face:FACES[ri(FACES.length)],o,p:PATS[G.lv],m:PATS[G.lv]});dirtyC=true}
 function custEl(id){return $('seats').querySelector('[data-id="'+id+'"]')}
 function floatAt(el,txt,bad){if(!el)return;const r=el.getBoundingClientRect(),f=document.createElement('div');f.className='float'+(bad?' bad':'');f.textContent=txt;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/3)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
 function serve(id){if(!G||G.over||G.paused||G.hold>0)return;if(G.fx.cut>0){sfx('warn');return}const c=G.cust.find(x=>x.id===id);if(!c)return;const el=custEl(id);let any=false;
@@ -132,7 +132,7 @@ function render(dt){
  tx('hCash',money(G.cash));tx('hEarn',money(G.earned));tx('hLv','Quán cấp '+(G.lv+1));{const nx=LV[G.lv+1];$('hLvBar').style.width=(nx?Math.min(100,G.cash/nx.cost*100):100)+'%';tx('hLvTxt',nx?Math.floor(G.cash)+' / '+nx.cost:'Tối đa')}
  tx('hClock',G.hold>0?'Sẵn sàng '+Math.ceil(G.hold):cfg.mode==='time'?clock(cfg.time-G.t):clock(G.t));
  if(dirtyP){renderPlates()}if(dirtyC||dirtyP){renderSeats();dirtyC=dirtyP=false}
- for(const c of G.cust){const el=custEl(c.id);if(!el)continue;const i=el.querySelector('.pat i'),f=c.p/PAT;i.style.width=(f*100).toFixed(1)+'%';i.style.background=f>.5?'var(--mint)':f>.25?'var(--yellow)':'var(--bad)'}
+ for(const c of G.cust){const el=custEl(c.id);if(!el)continue;const i=el.querySelector('.pat i'),f=c.p/c.m;i.style.width=(f*100).toFixed(1)+'%';i.style.background=f>.5?'var(--mint)':f>.25?'var(--yellow)':'var(--bad)'}
  renderFx();if((lbT-=dt)<=0){lbT=.4;renderLB()}
  if(!$('shop').hidden&&Math.floor(G.cash)!==lastShopCash)renderShop()}
 
@@ -163,8 +163,8 @@ function renderShop(){lastShopCash=Math.floor(G.cash);tx('sCash',money(G.cash));
      s.lvl<MAXL?buy('up:'+i,upCost(i,s.lvl),'Nâng '+money(upCost(i,s.lvl))):'<button class="buy" disabled>Tối đa</button>')}
    else h+=row('<img class="food-icon shop-icon" src="'+FOOD_ICONS[i]+'" alt="'+esc(it.n)+'">',it.n,i===firstLocked?'Món mới · bán '+money(it.base)+' / phần. Khách sẽ bắt đầu gọi món này.':'Mở các món trước để mở món này.',i===firstLocked?buy('unlock:'+i,it.cost,'Mở '+money(it.cost)):'<button class="buy" disabled>🔒</button>')})}
  else if(shopTab==='cafe'){const c=LV[G.lv];
-  h+=row('🏠','Quán cấp '+(G.lv+1)+' (hiện tại)',c.seats+' chỗ ngồi · mỗi câu đúng nhập '+c.stock+' phần/món · tiền boa +'+Math.round(c.tip*100)+'%','<span></span>');
-  if(G.lv<LV.length-1){const n=LV[G.lv+1];h+=row('⬆️','Lên cấp '+(G.lv+2),n.seats+' chỗ ngồi · nhập '+n.stock+' phần/món · khách đến nhanh hơn · tiền boa +'+Math.round(n.tip*100)+'%',buy('lv',n.cost,'Nâng '+money(n.cost)))}
+  h+=row('🏠','Quán cấp '+(G.lv+1)+' (hiện tại)',c.seats+' chỗ ngồi · mỗi câu đúng nhập '+c.stock+' phần/món · khách chờ '+PATS[G.lv]+' giây · tiền boa +'+Math.round(c.tip*100)+'%','<span></span>');
+  if(G.lv<LV.length-1){const n=LV[G.lv+1];h+=row('⬆️','Lên cấp '+(G.lv+2),n.seats+' chỗ ngồi · nhập '+n.stock+' phần/món · khách đến nhanh hơn nhưng chỉ chờ '+PATS[G.lv+1]+' giây · tiền boa +'+Math.round(n.tip*100)+'%',buy('lv',n.cost,'Nâng '+money(n.cost)))}
   else h+=row('🏆','Đã đạt cấp tối đa','Quán của bạn đã to nhất phố.','<span></span>')}
  else{ABIL.forEach((a,k)=>{const p=G.abilP[k],no=a.bots&&!opp().length;h+=row(a.e,a.n,no?'Cần có quán đối thủ.':a.d,no?'<button class="buy" disabled>—</button>':buy('ab:'+k,p,money(p)))})}
  $('sList').innerHTML=h}

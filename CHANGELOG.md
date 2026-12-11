@@ -8,5 +8,7 @@
 - Quán đối thủ máy: 1, 2 hoặc 3 quán (đã bỏ lựa chọn "Không").
 - Mặc định: Kiến thức chung, kết thúc khi hết giờ, 5 phút.
 - Ô mã phòng mờ đi khi đã tạo hoặc vào phòng.
-- Bảng hiệu đặt sát cạnh trên, trong ô cửa sổ lớn phía trên của ảnh nền; hiện rõ "Phiên bản 1.0" ở bảng hiệu, góc dưới màn hình cài đặt, thanh trạng thái khi chơi và màn tổng kết.
+- Bảng hiệu đặt sát cạnh trên, trong ô cửa sổ lớn phía trên của ảnh nền; hiện rõ "Phiên bản 1.0" ở bảng hiệu, thanh trạng thái khi chơi và màn tổng kết.
+- Khách kiên nhẫn giảm theo cấp quán: 45 → 40 → 35 → 30 → 25 giây (cấp 1 → 5).
+- Cửa sổ câu hỏi rộng hơn, chữ Nunito dễ đọc, chỉ xuống dòng khi hết chỗ chứ không tự cân dòng giữa câu.
 - Tách mã nguồn: HTML, `css/`, `js/data.js`, `js/game.js`, `assets/`.

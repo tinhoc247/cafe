@@ -26,7 +26,7 @@ const ABIL=[
  {id:'steal',e:'🕵️',n:'Học lỏm công thức',d:'Lấy 8% doanh thu của quán đối thủ dẫn đầu.',p:500,bots:1}];
 const FACES=['👩','👨','👩‍🦰','👨‍🦱','👩‍🦳','👨‍🦳','👵','👴','🧑‍🎓','👨‍💼','👩‍🍳','👧','👦','🧔'];
 const BOTN=['Quán Cô Lan','Tiệm Góc Phố','Cà Phê Gió','Quán Bà Tư','Tiệm Bánh Nhỏ','Quán Sân Thượng'];
-const PAT=45;
+const PATS=[45,40,35,30,25];   /* giây khách chịu chờ, giảm dần theo cấp quán (cấp 1…5) để tăng độ khó */
 const SAMPLE=`Thủ đô của Việt Nam là gì? | Hà Nội | TP. Hồ Chí Minh | Đà Nẵng | Huế
 Hành tinh lớn nhất trong Hệ Mặt Trời? | Sao Mộc | Sao Thổ | Trái Đất | Sao Hỏa
 Ở áp suất thường, nước sôi ở bao nhiêu độ C? | 100 | 90 | 80 | 120
