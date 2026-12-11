@@ -1,8 +1,6 @@
-/* Café Vui Vẻ v1.0 — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
+/* Café Vui Vẻ — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
    Nạp trước game.js. Muốn thêm câu hỏi: sửa SAMPLE / TIN (mỗi dòng: Câu hỏi | Đúng | Sai 1 | Sai 2 | Sai 3). */
 'use strict';
-
-const VERSION='1.0';
 
 /* ---------- thực đơn & ảnh món ---------- */
 const ITEMS=[
