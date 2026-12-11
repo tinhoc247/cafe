@@ -20,12 +20,22 @@ $('inCustom').addEventListener('input',()=>{cfg.custom=$('inCustom').value;saveC
 function parseCustom(t){return String(t).split('\n').map(l=>l.split('|').map(s=>s.trim())).filter(p=>p.length>=3&&p[0]&&p[1]&&p.slice(2).some(Boolean)).map(p=>({q:p[0],a:p[1],w:p.slice(2,5).filter(Boolean)}))}
 function checkCustom(){const n=parseCustom(cfg.custom).length,el=$('customNote');el.textContent=n?n+' câu hợp lệ.':'Chưa có câu hợp lệ. Mỗi dòng cần ít nhất: câu hỏi | đáp án đúng | một đáp án sai.';el.className='note'+(n?'':' err');return n}
 function syncSetup(){document.querySelectorAll('.chips[data-k]').forEach(g=>{const k=g.dataset.k;[...g.children].forEach(b=>b.classList.toggle('on',k==='time'?(b.dataset.v==='c'?!!cfg.tc:!cfg.tc&&String(cfg.time)===b.dataset.v):String(cfg[k])===b.dataset.v))});
- $('customBox').hidden=cfg.src!=='custom';$('timeGrp').hidden=cfg.mode!=='time';$('goalGrp').hidden=cfg.mode!=='goal';if(cfg.src==='custom')checkCustom();$('tcBox').hidden=!cfg.tc;if(cfg.tc&&+$('inTime').value!==cfg.time/60)$('inTime').value=cfg.time/60;$('roomBox').hidden=cfg.play!=='room';$('botRow').hidden=cfg.play==='room';roomUI()}
+ $('customBox').hidden=cfg.src!=='custom';$('timeGrp').hidden=cfg.mode!=='time';$('goalGrp').hidden=cfg.mode!=='goal';if(cfg.src==='custom')checkCustom();$('tcBox').hidden=!cfg.tc;if(cfg.tc&&+$('inTime').value!==cfg.time/60)$('inTime').value=cfg.time/60;placeSign();$('roomBox').hidden=cfg.play!=='room';$('botRow').hidden=cfg.play==='room';roomUI()}
 document.querySelectorAll('.chips[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=g.dataset.k,v=b.dataset.v;if(k==='time'&&v==='c'){cfg.tc=1;cfg.time=Math.max(1,Math.min(60,Math.round(+$('inTime').value)||5))*60}else{cfg[k]=/^\d+$/.test(v)?+v:v;if(k==='time')cfg.tc=0}saveCfg();if(k==='play'&&v==='solo')roomLeave();roomPushCfg();syncSetup()}));
 syncSetup();
 
 $('inTime').addEventListener('input',()=>{const m=Math.round(+$('inTime').value);if(m>=1&&m<=60){cfg.time=m*60;saveCfg();roomPushCfg()}});
 $('inTime').addEventListener('change',()=>{const m=Math.max(1,Math.min(60,Math.round(+$('inTime').value)||5));$('inTime').value=m;cfg.time=m*60;saveCfg();roomPushCfg()});
+/* ---------- bảng hiệu nằm trong ô cửa sổ của ảnh nền ---------- */
+function placeSign(){const el=$('sign');if(!el||$('setup').hidden)return;
+ const vw=innerWidth,vh=innerHeight,s=Math.max(vw/BG.w,vh/BG.h),iw=BG.w*s,ih=BG.h*s,ox=(vw-iw)*BG.fx,oy=(vh-ih)*BG.fy;
+ const left=Math.max(ox+iw*BG.L,10),formL=vw>900?vw-Math.min(520,vw*.5)-40:vw,right=Math.min(ox+iw*BG.R,formL-10),
+  top=Math.max(oy+ih*BG.T,70),bot=oy+ih*BG.B,w=right-left,logo=el.querySelector('.logo'),cup=el.querySelector('.cup');
+ if(vw<=900||w<150||bot-top<110){el.classList.remove('win');el.style.left=el.style.top='';logo.style.fontSize=cup.style.fontSize='';return}
+ const fs=Math.max(20,Math.min(w/7.2,iw*.045,(bot-top)/3));
+ logo.style.fontSize=fs+'px';cup.style.fontSize=fs*.6+'px';
+ el.classList.add('win');el.style.left=(left+right)/2+'px';el.style.top=(top+bot)/2+'px'}
+addEventListener('resize',placeSign);
 /* ---------- âm thanh ---------- */
 let ac=null,muted=!!store.get('mute',false);
 const SFX={ok:[[660,.08],[880,.14]],no:[[200,.22]],serve:[[520,.05]],cash:[[784,.06],[1046,.12]],buy:[[440,.06],[660,.1]],warn:[[170,.25]],end:[[523,.12],[659,.12],[784,.12],[1046,.3]]};

@@ -101,3 +101,6 @@ Máy tính xách tay còn được gọi là gì? | Laptop | Máy in | Màn hìn
 
 /* ---------- cấu hình Firebase (phòng nhiều người) ---------- */
 const FBC={apiKey:'AIzaSyD3hT273CawvQGlKMSHNbvhKzlqh9V_F2k',authDomain:'minigame-70bef.firebaseapp.com',databaseURL:'https://minigame-70bef-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'minigame-70bef',storageBucket:'minigame-70bef.firebasestorage.app',messagingSenderId:'854059498552',appId:'1:854059498552:web:84a9acbaec675f80b2bacd'};
+
+/* ---------- ảnh nền màn hình đầu: kích thước và vị trí ô cửa sổ (tỉ lệ) để đặt bảng hiệu ---------- */
+const BG={w:1672,h:941,fx:.25,fy:.5,L:.46,R:.74,T:.09,B:.58};   /* vị trí ô cửa sổ trái trong ảnh (tỉ lệ) */

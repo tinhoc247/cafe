@@ -10,7 +10,7 @@
 <section id="setup">
  <div class="setup">
   <div class="brand">
-   <div class="sign wood"><span class="cup">☕</span><span class="logo">Café Vui Vẻ</span></div>
+   <div class="sign wood" id="sign"><span class="cup">☕</span><span class="logo">Café Vui Vẻ</span></div>
    <ol class="how">
     <li><span>Trả lời đúng để nhập hàng, phục vụ khách thật nhanh. Quán nào có doanh thu cao nhất sẽ thắng.</span></li>
     <li><span><b>Nhập hàng:</b> Đáp đúng câu hỏi để nhận thêm hàng hóa.</span></li>
@@ -27,7 +27,7 @@
     <div id="roomIn" hidden><div class="rcode">Mã phòng: <b id="rCode"></b><button class="rb" id="btnCopy" style="min-height:34px">Sao chép</button></div><ul id="rList"></ul><div class="note" id="rNote"></div><button class="rb" id="btnLeave">Rời phòng</button></div>
     <div class="note err" id="rErr" hidden></div>
    </div>
-   <div class="grp"><span class="lab">☕ Bộ câu hỏi</span><div class="chips" data-k="src"><button data-v="sample">Kiến thức chung</button><button data-v="math">Toán nhẩm</button><button data-v="tin">Tin học tiểu học</button><button data-v="custom">Tự soạn</button></div></div>
+   <div class="grp"><span class="lab">☕ Bộ câu hỏi</span><div class="chips" data-k="src"><button data-v="sample">Kiến thức chung</button><button data-v="math">Toán nhẩm</button><button data-v="tin">Tin học</button><button data-v="custom">Tự soạn</button></div></div>
    <div id="customBox"><label class="lab" for="inCustom">⭐ Mỗi dòng một câu: Câu hỏi | Đáp án đúng | Sai 1 | Sai 2 | Sai 3</label><textarea id="inCustom" spellcheck="false"></textarea><div class="note" id="customNote"></div></div>
    <div class="row">
     <div class="grp"><span class="lab">Kết thúc khi</span><div class="chips" data-k="mode"><button data-v="time">Hết giờ</button><button data-v="goal">Đạt doanh thu</button></div></div>
