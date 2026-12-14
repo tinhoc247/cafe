@@ -1,5 +1,9 @@
 # Café Vui Vẻ — Lịch sử phiên bản
 
+## v1.2
+- Trả lời sai câu hỏi nhập hàng: hiện đáp án đúng, rồi bắt buộc làm lại đúng câu đó (xáo lại thứ tự đáp án) đến khi đúng mới được cộng món. Đóng khung câu hỏi hoặc mở Cửa hàng rồi bấm Nhập hàng lại vẫn ra câu đó.
+- Câu làm lại không bị tính sai/đúng thêm lần nữa trong bảng tổng kết.
+
 ## v1.1
 - Khách đến nhanh hơn: vị khách đầu tiên xuất hiện sau chưa đến 1 giây, thời gian giữa các khách giảm còn 3,2 → 2,8 → 2,4 → 2 → 1,7 giây (cấp 1 → 5).
 - Chế độ nhiều người: chủ phòng kết thúc ván (đóng cửa sớm, về màn hình đầu, đạt giờ hoặc mục tiêu) thì ván của cả phòng kết thúc ngay và hiện bảng tổng kết.

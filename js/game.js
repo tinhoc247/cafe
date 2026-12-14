@@ -1,4 +1,4 @@
-/* Café Vui Vẻ v1.1 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
+/* Café Vui Vẻ v1.2 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 ['signVer','endVer'].forEach(i=>{$(i).textContent='Phiên bản '+VERSION});$('hVer').textContent='v'+VERSION;
@@ -137,16 +137,16 @@ function render(dt){
  if(!$('shop').hidden&&Math.floor(G.cash)!==lastShopCash)renderShop()}
 
 /* ---------- câu hỏi nhập hàng ---------- */
-function openQ(){if(!G||G.over||G.paused||G.hold>0||Q)return;$('shop').hidden=true;Q=nextQ();if(!Q)return;Q.opts=shuffle([Q.a].concat(Q.w.slice(0,3)));qLock=false;
- $('qText').textContent=Q.q;$('qFb').textContent='';$('qFb').className='fb';
+function openQ(){if(!G||G.over||G.paused||G.hold>0||Q)return;$('shop').hidden=true;const re=!!G.retry;Q=G.retry||nextQ();if(!Q)return;Q.re=re;Q.opts=shuffle([Q.a].concat(Q.w.slice(0,3)));qLock=false;
+ $('qLab').textContent=re?'🔁 Làm lại câu vừa sai':'Câu hỏi nhập hàng';$('qText').textContent=Q.q;$('qFb').textContent='';$('qFb').className='fb';
  $('qOpts').innerHTML=Q.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><span class="key">'+(k+1)+'</span><span>'+esc(o)+'</span></button>').join('');
  $('qm').hidden=false}
 function closeQ(){Q=null;$('qm').hidden=true}
 function answer(k){if(!Q||qLock||!G||k>=Q.opts.length)return;qLock=true;const ok=Q.opts[k]===Q.a,btns=[...$('qOpts').children];
  btns.forEach((b,j)=>{b.disabled=true;if(Q.opts[j]===Q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
- if(ok){const n=LV[G.lv].stock;G.items.forEach(s=>{if(s.unlocked)s.stock+=n});G.stats.right++;popI=-2;dirtyP=true;
+ if(ok){const n=LV[G.lv].stock;G.items.forEach(s=>{if(s.unlocked)s.stock+=n});if(!Q.re)G.stats.right++;G.retry=null;popI=-2;dirtyP=true;
   $('qFb').textContent='Đúng! Mỗi món được thêm '+n+' phần.';$('qFb').className='fb ok';sfx('ok');setTimeout(closeQ,650)}
- else{G.stats.wrong++;$('qFb').textContent='Chưa đúng. Đáp án: '+Q.a;$('qFb').className='fb no';sfx('no');setTimeout(closeQ,1700)}}
+ else{if(!Q.re)G.stats.wrong++;G.retry=Q;const cur=Q;$('qFb').textContent='Chưa đúng. Đáp án đúng: '+Q.a+'. Làm lại câu này nhé!';$('qFb').className='fb no';sfx('no');setTimeout(()=>{if(Q===cur){closeQ();openQ()}},2300)}}
 $('qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.k)});
 $('btnRestock').onclick=openQ;
 
