@@ -1,4 +1,4 @@
-/* Café Vui Vẻ v1.2 — giao diện */
+/* Café Vui Vẻ v1.3 — giao diện */
 :root{--artA:url(../assets/artA.webp);--artB:url(../assets/artB.webp)}
 :root{--ink:#4a2c17;--dim:#7a5a3c;--cream:#fff6e0;--par:#f8e7bd;--gold:#ffd252;--mint:#58b77d;--yellow:#f6c445;--bad:#e8695a;
 --fd:'Baloo 2','Nunito',system-ui,sans-serif;--fb:'Nunito','Be Vietnam Pro',system-ui,sans-serif}
@@ -186,3 +186,5 @@ kbd{font:800 15px var(--fb);padding:2px 12px;border-radius:8px;background:#fff6e
 #tcBox{display:flex;align-items:center;gap:8px;color:#ffe3a0;font-weight:800}#tcBox input{width:96px;text-align:center}
 #roomIdle{transition:opacity .2s}#roomIdle.dim{opacity:.45}#roomIdle.dim .rb:disabled,#roomIdle.dim input:disabled{cursor:not-allowed}
 .lockcfg{opacity:.55;pointer-events:none}
+
+.tglist{display:flex;flex-direction:column;gap:8px}.tgb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;border:2px solid #a86b3b;background:#fff;color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.tgb:hover,.tgb:focus-visible{background:#ffe9b0}

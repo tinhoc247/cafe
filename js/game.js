@@ -1,4 +1,4 @@
-/* Café Vui Vẻ v1.2 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
+/* Café Vui Vẻ v1.3 — xử lý game, phòng nhiều người (cần data.js nạp trước) */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 ['signVer','endVer'].forEach(i=>{$(i).textContent='Phiên bản '+VERSION});$('hVer').textContent='v'+VERSION;
@@ -59,6 +59,7 @@ function mathQ(){const op=ri(4);let a,b,ans,q;
 function nextQ(){if(cfg.src==='math')return mathQ();if(!deck.length)deck=shuffle(parseCustom(cfg.src==='custom'?cfg.custom:cfg.src==='tin'?TIN:SAMPLE));return deck.pop()}
 
 /* ---------- trạng thái ---------- */
+let qTok=0,qCool=0;
 let G=null,dirtyC=true,dirtyP=true,popI=-1,Q=null,qLock=false,shopTab='menu',lastShopCash=-1,lbT=0,hintT=0;
 const val=i=>Math.round(ITEMS[i].base*MULT[G.items[i].lvl-1]);
 const unl=()=>G.items.map((s,i)=>s.unlocked?i:-1).filter(i=>i>=0);
@@ -137,18 +138,20 @@ function render(dt){
  if(!$('shop').hidden&&Math.floor(G.cash)!==lastShopCash)renderShop()}
 
 /* ---------- câu hỏi nhập hàng ---------- */
-function openQ(){if(!G||G.over||G.paused||G.hold>0||Q)return;$('shop').hidden=true;const re=!!G.retry;Q=G.retry||nextQ();if(!Q)return;Q.re=re;Q.opts=shuffle([Q.a].concat(Q.w.slice(0,3)));qLock=false;
- $('qLab').textContent=re?'🔁 Làm lại câu vừa sai':'Câu hỏi nhập hàng';$('qText').textContent=Q.q;$('qFb').textContent='';$('qFb').className='fb';
+function openQ(){if(!G||G.over||G.paused||G.hold>0||Q||performance.now()<qCool)return;$('shop').hidden=true;const re=!!G.retry;Q=G.retry||nextQ();if(!Q)return;Q.re=re;qTok++;{const nk=s=>String(s).trim().toLowerCase(),seen=new Set([nk(Q.a)]);Q.opts=shuffle([Q.a].concat(Q.w.filter(x=>{const k=nk(x);if(!k||seen.has(k))return false;seen.add(k);return true}).slice(0,3)))}qLock=false;
+ $('qLab').textContent=re?'🔁 Làm lại câu vừa sai (lần '+((Q.tries||0)+1)+'/3)':'Câu hỏi nhập hàng';$('qText').textContent=Q.q;$('qFb').textContent='';$('qFb').className='fb';
  $('qOpts').innerHTML=Q.opts.map((o,k)=>'<button class="opt" data-k="'+k+'"><span class="key">'+(k+1)+'</span><span>'+esc(o)+'</span></button>').join('');
  $('qm').hidden=false}
-function closeQ(){Q=null;$('qm').hidden=true}
+function closeQ(){qTok++;Q=null;$('qm').hidden=true}
 function answer(k){if(!Q||qLock||!G||k>=Q.opts.length)return;qLock=true;const ok=Q.opts[k]===Q.a,btns=[...$('qOpts').children];
  btns.forEach((b,j)=>{b.disabled=true;if(Q.opts[j]===Q.a)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
  if(ok){const n=LV[G.lv].stock;G.items.forEach(s=>{if(s.unlocked)s.stock+=n});if(!Q.re)G.stats.right++;G.retry=null;popI=-2;dirtyP=true;
-  $('qFb').textContent='Đúng! Mỗi món được thêm '+n+' phần.';$('qFb').className='fb ok';sfx('ok');setTimeout(closeQ,650)}
- else{if(!Q.re)G.stats.wrong++;G.retry=Q;const cur=Q;$('qFb').textContent='Chưa đúng. Đáp án đúng: '+Q.a+'. Làm lại câu này nhé!';$('qFb').className='fb no';sfx('no');setTimeout(()=>{if(Q===cur){closeQ();openQ()}},2300)}}
+  $('qFb').textContent='Đúng! Mỗi món được thêm '+n+' phần.';$('qFb').className='fb ok';sfx('ok');{const tk=qTok;setTimeout(()=>{if(qTok===tk){closeQ();qCool=performance.now()+900}},500)}}
+ else{if(!Q.re)G.stats.wrong++;const cur=Q,tk=qTok;cur.tries=(cur.tries||0)+1;
+  if(cur.tries>=3){G.retry=null;$('qFb').textContent='Câu này khó quá! Đáp án đúng: '+cur.a+'. Mình bỏ qua câu này, bạn thử câu mới nhé.';$('qFb').className='fb no';sfx('no');setTimeout(()=>{if(qTok===tk){closeQ();qCool=performance.now()+900}},2600)}
+  else{G.retry=cur;$('qFb').textContent='Chưa đúng. Đáp án đúng: '+cur.a+'. Làm lại câu này nhé!';$('qFb').className='fb no';sfx('no');setTimeout(()=>{if(qTok===tk){closeQ();openQ()}},2300)}}}
 $('qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.k)});
-$('btnRestock').onclick=openQ;
+$('btnRestock').onclick=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();openQ()};
 
 /* ---------- cửa hàng ---------- */
 function openShop(t){if(!G||G.over)return;if(t)shopTab=t;closeQ();$('shop').hidden=false;renderShop()}
@@ -173,15 +176,33 @@ $('sList').addEventListener('click',e=>{const b=e.target.closest('.buy');if(!b||
  if(a==='up'){price=upCost(i,G.items[i].lvl);if(G.cash<price)return;G.items[i].lvl++;toast(ITEMS[i].e+' '+ITEMS[i].n+' giờ bán '+money(val(i))+' / phần.','good')}
  else if(a==='unlock'){price=ITEMS[i].cost;if(G.cash<price)return;G.items[i].unlocked=true;G.items[i].stock=LV[G.lv].stock;toast('Đã mở món '+ITEMS[i].e+' '+ITEMS[i].n+'!','good')}
  else if(a==='lv'){price=LV[G.lv+1].cost;if(G.cash<price)return;G.lv++;toast('Quán lên cấp '+(G.lv+1)+'!','good')}
- else if(a==='ab'){price=G.abilP[i];if(G.cash<price)return;useAbil(ABIL[i]);G.abilP[i]=Math.round(price*1.6/10)*10}
+ else if(a==='ab'){if(ABIL[i].bots&&opp().length>=1){askTarget(i);return}price=G.abilP[i];if(G.cash<price)return;useAbil(ABIL[i]);G.abilP[i]=Math.round(price*1.6/10)*10}
  G.cash-=price;dirtyP=dirtyC=true;sfx('buy');renderShop()});
 function leader(){return opp().reduce((a,b)=>!a||b.e>a.e?b:a,null)}
-function useAbil(a){
+function stealAmt(o,price){return Math.max(0,Math.min(Math.round(o.e),Math.max(Math.round(o.e*.15),Math.round(price*1.5))))}
+function useAbil(a,t){
  if(a.id==='stock'){G.items.forEach(s=>{if(s.unlocked)s.stock+=5});popI=-2;toast('📦 Kho đầy ắp: mỗi món +5 phần.','good')}
  else if(a.id==='rush'){G.fx.rush+=25;toast('🔔 Giờ cao điểm bắt đầu!','good')}
  else if(a.id==='vip'){G.fx.vip+=20;toast('💎 Khách sộp đến: đơn trả gấp đôi trong 20 giây.','good')}
- else if(a.id==='cut'){const b=leader();if(b){if(b.uid)roomEv(b.uid,'cut',20);else b.bot.off=Math.max(b.bot.off,0)+20;toast('🔌 '+b.n+' bị cúp điện 20 giây.','good')}}
- else if(a.id==='steal'){const b=leader();if(b){const m=Math.round(b.e*.08);if(b.uid)roomEv(b.uid,'steal',m);else b.bot.earned-=m;G.cash+=m;G.earned+=m;toast('🕵️ Học lỏm từ '+b.n+': +'+money(m)+'.','good')}}}
+ else if(a.id==='cut'){const b=t||leader();if(b){if(b.uid)roomEv(b.uid,'cut',20);else b.bot.off=Math.max(b.bot.off,0)+20;toast('🔌 '+b.n+' bị cúp điện 20 giây.','good')}}
+ else if(a.id==='steal'){const b=t||leader();if(b){const m=stealAmt(b,G.abilP[ABIL.indexOf(a)]);if(b.uid)roomEv(b.uid,'steal',m);else b.bot.earned-=m;G.cash+=m;G.earned+=m;toast('🕵️ Học lỏm từ '+b.n+': +'+money(m)+'.','good')}}}
+
+/* v1.3: chọn quán đối thủ cho chiêu Cúp điện / Học lỏm */
+let tgAb=-1,tgList=[];
+function askTarget(i){tgAb=i;tgList=opp();const a=ABIL[i];
+ $('tgTitle').textContent=a.e+' '+a.n+' — chọn quán';
+ $('tgDesc').textContent=a.id==='steal'?'Lấy tiền từ quán bạn chọn (số bên phải là tiền bạn nhận được, giá chiêu '+money(G.abilP[i])+').':'Quán bạn chọn ngừng bán 20 giây.';
+ const top=leader();
+ $('tgList').innerHTML=tgList.map((o,k)=>'<button class="tgb" data-k="'+k+'"><span>'+esc(o.n)+(o===top||(top&&o.n===top.n&&o.uid===top.uid)?' 👑':'')+'</span><b>'+(a.id==='steal'?'+'+money(stealAmt(o,G.abilP[i])):money(Math.round(o.e)))+'</b></button>').join('');
+ $('tg').hidden=false}
+function closeTarget(){$('tg').hidden=true;tgAb=-1}
+$('tgList').addEventListener('click',e=>{const b=e.target.closest('.tgb');if(!b||!G||tgAb<0)return;
+ const i=tgAb,a=ABIL[i],old=tgList[+b.dataset.k],cur=opp().find(o=>old.uid?o.uid===old.uid:o.n===old.n);
+ const price=G.abilP[i];
+ if(!cur){toast('Quán đó đã rời trận.','bad');closeTarget();return}
+ if(G.cash<price){toast('Chưa đủ tiền mặt.','bad');closeTarget();return}
+ useAbil(a,cur);G.cash-=price;G.abilP[i]=Math.round(price*1.6/10)*10;dirtyP=dirtyC=true;sfx('buy');closeTarget();renderShop()});
+$('tgX').onclick=closeTarget;
 $('btnShop').onclick=()=>openShop();$('btnShopX').onclick=()=>{$('shop').hidden=true};
 
 /* ---------- tạm dừng / kết thúc ---------- */
@@ -288,7 +309,7 @@ function toast(t,kind){const el=document.createElement('div');el.className='toas
 
 /* ---------- bàn phím ---------- */
 addEventListener('keydown',e=>{if(!G||$('game').hidden)return;const tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
- if(e.code==='Space'){e.preventDefault();if(!G.over&&!G.paused&&$('shop').hidden)openQ();return}
+ if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();if(!G.over&&!G.paused&&$('shop').hidden)openQ();return}
  if(Q&&/^[1-4]$/.test(e.key)){answer(+e.key-1);return}
  if(e.key==='Escape'){if(!$('shop').hidden)$('shop').hidden=true;else if(!G.over&&!Q){if(ROOM)$('pz').hidden=!$('pz').hidden;else{G.paused=!G.paused;$('pz').hidden=!G.paused}}return}
  if((e.key==='s'||e.key==='S')&&!Q&&!G.over&&!G.paused){if($('shop').hidden)openShop();else $('shop').hidden=true}});

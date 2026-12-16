@@ -1,8 +1,8 @@
-/* Café Vui Vẻ v1.2 — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
+/* Café Vui Vẻ v1.3 — dữ liệu game: thực đơn, cấp quán, chiêu, bộ câu hỏi, cấu hình Firebase.
    Nạp trước game.js. Muốn thêm câu hỏi: sửa SAMPLE / TIN (mỗi dòng: Câu hỏi | Đúng | Sai 1 | Sai 2 | Sai 3). */
 'use strict';
 
-const VERSION='1.2';
+const VERSION='1.3';
 
 /* ---------- thực đơn & ảnh món ---------- */
 const ITEMS=[
@@ -22,8 +22,8 @@ const ABIL=[
  {id:'stock',e:'📦',n:'Kho đầy ắp',d:'Thêm 5 phần cho mọi món đang bán.',p:150},
  {id:'rush',e:'🔔',n:'Giờ cao điểm',d:'25 giây: khách đến nhanh gấp đôi.',p:200},
  {id:'vip',e:'💎',n:'Khách sộp',d:'20 giây: mọi đơn trả gấp đôi.',p:300},
- {id:'cut',e:'🔌',n:'Cúp điện đối thủ',d:'Quán đối thủ dẫn đầu ngừng bán 20 giây.',p:350,bots:1},
- {id:'steal',e:'🕵️',n:'Học lỏm công thức',d:'Lấy 8% doanh thu của quán đối thủ dẫn đầu.',p:500,bots:1}];
+ {id:'cut',e:'🔌',n:'Cúp điện đối thủ',d:'Chọn một quán đối thủ, quán đó ngừng bán 20 giây.',p:350,bots:1},
+ {id:'steal',e:'🕵️',n:'Học lỏm công thức',d:'Chọn một quán đối thủ, lấy 15% doanh thu của quán đó, luôn thu về ít nhất 1,5 lần giá chiêu (nếu quán đó đủ tiền).',p:500,bots:1}];
 const FACES=['👩','👨','👩‍🦰','👨‍🦱','👩‍🦳','👨‍🦳','👵','👴','🧑‍🎓','👨‍💼','👩‍🍳','👧','👦','🧔'];
 const BOTN=['Quán Cô Lan','Tiệm Góc Phố','Cà Phê Gió','Quán Bà Tư','Tiệm Bánh Nhỏ','Quán Sân Thượng'];
 const PATS=[45,40,35,30,25];   /* giây khách chịu chờ, giảm dần theo cấp quán (cấp 1…5) để tăng độ khó */
